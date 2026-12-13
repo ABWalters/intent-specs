@@ -1,7 +1,7 @@
 {
   "name": "intent-specs",
   "version": "0.1.0",
-  "description": "Behavior specs and user flows for agents, with a linter that checks them.",
+  "description": "Behaviour specs and user flows for agents, with a linter that checks them.",
   "type": "module",
   "license": "MIT",
   "author": "Andrew Walters",

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Linter for behavior specs, flows and the tests that cover them. Run with --help for usage.
+// Linter for behaviour specs, flows and the tests that cover them. Run with --help for usage.
 // Output: file:line level message (levels: error, warning, report, fixed). Errors exit 1,
 // reports and warnings exit 0, bad usage or a missing path exits 2.
 import { resolve } from 'node:path';

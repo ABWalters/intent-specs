@@ -1,4 +1,4 @@
-// Lint tests for behavior spec files: structure, line limits, requirement IDs, layout, and the
+// Lint tests for behaviour spec files: structure, line limits, requirement IDs, layout, and the
 // heading anchors that flow footers depend on. Run: `npm test`.
 import assert from 'node:assert/strict';
 import { after, describe, it } from 'node:test';

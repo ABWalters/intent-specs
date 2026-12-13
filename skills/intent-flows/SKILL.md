@@ -61,8 +61,8 @@ Read `references/flows.md` for the full rules. In short:
 ## Lint and gap reports
 
 ```sh
-npx -y github:ABWalters/intent-specs#v0.1.0 intent-specs-lint docs/specs
-npx -y github:ABWalters/intent-specs#v0.1.0 intent-specs-lint --fix docs/specs
+npx -y -p github:ABWalters/intent-specs#v0.1.0 intent-specs-lint docs/specs
+npx -y -p github:ABWalters/intent-specs#v0.1.0 intent-specs-lint --fix docs/specs
 ```
 
 Usage: `intent-specs-lint [--fix] [--flows <dir>] [--tests <path>] [--root <dir>] [--summary]

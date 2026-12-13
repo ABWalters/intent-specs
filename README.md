@@ -68,7 +68,7 @@ A flow step that cites it, in `docs/flows/reviewer.md`:
 A test that covers it: `// covers: redline.copy`. Then lint the whole tree:
 
 ```sh
-npx -y github:ABWalters/intent-specs#v0.1.0 intent-specs-lint --root examples examples/docs/specs
+npx -y -p github:ABWalters/intent-specs#v0.1.0 intent-specs-lint --root examples examples/docs/specs
 ```
 
 Add `--fix` to write each flow's link footer. Errors exit 1. Steps with no citation and

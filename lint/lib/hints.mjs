@@ -20,7 +20,7 @@ export function implementationHints(lines, from, to, fences, warn) {
     }
     for (const m of text.matchAll(/`([^`]+)`/g)) {
       if (looksLikePath(m[1])) {
-        warn(i, `inline code looks like a file path: \`${m[1]}\` (behavior only)`);
+        warn(i, `inline code looks like a file path: \`${m[1]}\` (behaviour only)`);
       }
     }
   }

@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node: [20, 22]
+        node: ['20', '22', 'latest']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,3 +19,5 @@ jobs:
       - run: npm test
       - run: npm run check:pins -- --strict
       - run: npm run lint:examples
+      - name: Lint examples through the documented npx form
+        run: npx -y -p . intent-specs-lint --root examples examples/docs/specs

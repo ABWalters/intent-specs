@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -23,8 +24,7 @@ export function md(text) {
 
 // Writes { 'relative/path': contents } under a fresh temp dir and returns its root.
 export function tree(files) {
-  mkdirSync('/tmp/opencode', { recursive: true });
-  const root = mkdtempSync('/tmp/opencode/spec-lint-');
+  const root = mkdtempSync(join(tmpdir(), 'spec-lint-'));
   roots.push(root);
   for (const [path, text] of Object.entries(files)) {
     mkdirSync(dirname(join(root, path)), { recursive: true });

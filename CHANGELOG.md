@@ -8,5 +8,5 @@ All notable changes to this project are documented here. The format follows
 ### Added
 
 - Initial release: the `intent-specs` and `intent-flows` agent skills.
-- The `intent-specs-lint` linter for behavior specs, flows and the tests that cover them.
+- The `intent-specs-lint` linter for behaviour specs, flows and the tests that cover them.
 - Examples under `examples/` and docs under `docs/`.

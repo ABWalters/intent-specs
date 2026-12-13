@@ -1,6 +1,6 @@
 ---
 name: intent-specs
-description: Write, update and lint canonical behaviour specs, meaning requirements with stable area.slug IDs, SHALL statements and scenarios that describe what a product is meant to do. Use when asked for "requirements", a "spec" or a "behaviour spec", when folding a story or change into the specs, or before changing behaviour a spec covers. Not for implementation plans, task lists, design docs or decision records.
+description: Write, update and lint canonical behaviour specs (requirements with stable area.slug IDs, SHALL statements and scenarios that describe what a product is meant to do). Use when asked for a "product behaviour spec", when work cites or adds "requirement IDs", when folding a story or change into the specs, or before changing behaviour a spec covers. Not for implementation plans, task lists, design docs or decision records.
 license: MIT
 compatibility: Node 20+ and network access on first lint (npx fetches the linter from GitHub)
 metadata:
@@ -67,7 +67,7 @@ Skip specs for pure refactors and internal changes with no visible effect.
 Run the linter after every spec edit. It covers what schemas miss.
 
 ```sh
-npx -y github:ABWalters/intent-specs#v0.1.0 intent-specs-lint docs/specs
+npx -y -p github:ABWalters/intent-specs#v0.1.0 intent-specs-lint docs/specs
 ```
 
 Usage: `intent-specs-lint [--fix] [--flows <dir>] [--tests <path>] [--root <dir>] [--summary]
