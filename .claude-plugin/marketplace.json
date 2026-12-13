@@ -1,0 +1,33 @@
+{
+  "name": "intent-specs",
+  "owner": {
+    "name": "Andrew Walters"
+  },
+  "metadata": {
+    "description": "Skills for writing intended-behaviour specs and persona flows",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "intent-specs",
+      "description": "Write and lint behaviour specs: requirements with stable IDs, scenarios and covers: tests",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/intent-specs"]
+    },
+    {
+      "name": "intent-flows",
+      "description": "Write persona flows that cite spec requirements, and report coverage gaps",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/intent-flows"]
+    },
+    {
+      "name": "intent",
+      "description": "Both skills: intent-specs and intent-flows",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/intent-specs", "./skills/intent-flows"]
+    }
+  ]
+}

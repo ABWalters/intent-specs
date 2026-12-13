@@ -1,0 +1,14 @@
+# mdschema schema for behaviour flows (docs/flows/<persona>.md).
+# Copied into a project as docs/flows/.mdschema.yml; the project owns its copy.
+# Citations and footer links are checked by intent-specs-lint, not here.
+heading_rules: { no_skip_levels: true }
+structure:
+  - heading: { pattern: "# .+ Flows" }
+    children:
+      - heading: { pattern: "## Flow: .+" }
+        count: { min: 1, max: 0 } # max 0 = unlimited
+        required_text: ["Goal:"]
+        children:
+          - heading: "### Main success scenario"
+          - heading: "### Extensions"
+            optional: true
