@@ -1,0 +1,24 @@
+{
+  "name": "intent-specs",
+  "version": "0.1.0",
+  "description": "Behavior specs and user flows for agents, with a linter that checks them.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Andrew Walters",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ABWalters/intent-specs.git"
+  },
+  "bin": {
+    "intent-specs-lint": "lint/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test lint/tests/*.test.mjs scripts/tests/*.test.mjs",
+    "lint:examples": "node lint/cli.mjs --root examples examples/docs/specs",
+    "release": "node scripts/release.mjs",
+    "check:pins": "node scripts/release.mjs --check"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
