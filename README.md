@@ -3,11 +3,13 @@
 Two agent skills for keeping a short, current spec of what your product is meant to do, and a
 linter that checks it.
 
-The code shows what the system does. It can't show what it should do, so a bug has nothing to
-be measured against. An intent spec states the intended behaviour, one requirement per
-behaviour, each with a stable ID. Tests cite the ID, flows cite the ID, and the linter reports
-what's uncovered. The PR that ships a change merges its behaviour in, so the spec never lags.
-The full argument, with sources, is in [docs/why-intent-specs.md](docs/why-intent-specs.md).
+An intent spec records what the product should do, one requirement per behaviour, each with
+a stable ID. Tests and user flows cite those IDs, and the linter reports gaps. Update the spec
+in the same pull request as the change it describes.
+
+[OpenSpec](https://github.com/Fission-AI/OpenSpec) inspired the format. I wanted one canonical
+place for behaviour specs without adopting a full spec-driven process. See
+[Why intent specs](docs/why-intent-specs.md) for the reasoning and evidence.
 
 ## The skills
 
@@ -16,15 +18,18 @@ The full argument, with sources, is in [docs/why-intent-specs.md](docs/why-inten
 | `intent-specs` | Write, update and lint requirements: IDs, scenarios, `covers:` tags. |
 | `intent-flows` | Write persona flows that cite requirements, so gaps in the specs show up. |
 
-Use either alone. `intent-flows` is pointless without specs to cite.
+You can install the skills independently. `intent-flows` still needs requirements to cite, but
+you do not need the `intent-specs` skill if those specs already exist.
 
 ## Install
+
+The GitHub-based install commands are for after the repository goes public.
 
 **Any agent, via [skills](https://skills.sh)** (pick either or both when prompted):
 
 ```sh
 npx skills add ABWalters/intent-specs
-npx skills add ABWalters/intent-specs --skill intent-flows   # just one
+npx skills add ABWalters/intent-specs --skill intent-specs   # just one
 ```
 
 **Claude Code marketplace:**
@@ -41,40 +46,61 @@ npx skills add ABWalters/intent-specs --skill intent-flows   # just one
 
 ## 60-second example
 
-A requirement, in `docs/specs/redline/send.md`:
+In a to-do list, completing an errand should get it out of the way without losing the record.
+Here's the requirement, in [`docs/specs/tasks.md`](examples/docs/specs/tasks.md):
 
 ```md
-### Requirement: Copy to clipboard `redline.copy`
+### Requirement: Complete a task `tasks.complete`
 
-When the user chooses Copy to clipboard, the panel SHALL put the message that Submit review
-would send on the system clipboard, without sending it.
+When the user marks a task complete, the to-do list SHALL move it from Active to Completed
+without deleting it.
 
-#### Scenario: Copy
+#### Scenario: Complete an active task
 
-- **GIVEN** a bundle with draft comments
-- **WHEN** the user chooses Copy to clipboard
-- **THEN** the clipboard holds exactly the message Submit review would send now
-- **AND** the session receives no message
+- **GIVEN** "Buy milk" in Active
+- **WHEN** the user marks it complete
+- **THEN** it no longer appears in Active
+- **AND** it appears in Completed
 ```
 
-A flow step that cites it, in `docs/flows/reviewer.md`:
+A flow step cites the requirement by ID, for example:
 
 ```md
-- **2a.** The user wants the text outside the session:
-  1. The user copies the review to the clipboard and the session receives nothing.
-     [redline.copy]
+1. The user marks "Buy milk" complete. [tasks.complete]
 ```
 
-A test that covers it: `// covers: redline.copy`. Then lint the whole tree:
+The implementation might look like this:
+
+```text
+task.completed = true
+save(task)
+```
+
+That saves the flag, but it does not say where the task should appear. Both views could use
+the wrong filter and still save the right flag. A test tagged `// covers: tasks.complete`
+should check both lists, not just the saved value.
+
+**From this checkout**, lint [the bundled example](examples/) from the repository root:
 
 ```sh
-npx -y -p github:ABWalters/intent-specs#v0.1.0 intent-specs-lint --root examples examples/docs/specs
+npm run lint:examples
 ```
 
-Add `--fix` to write each flow's link footer. Errors exit 1. Steps with no citation and
-requirements with no test are reported, not failed.
+**After the repository goes public**, you can fetch the linter from GitHub instead. Run it from
+the same directory:
 
-Needs Node 20+, and network on the first run (npx fetches the linter from GitHub).
+```sh
+npx -y -p github:ABWalters/intent-specs intent-specs-lint --root examples examples/docs/specs
+```
+
+Both commands need Node 20+. The GitHub command needs network access on the first run.
+
+The demo checks the spec, flow citations and `covers:` tags. It does not run product tests.
+When the linter reports a requirement with no matching `covers:` tag, a test may still cover it
+without the tag. The linter also reports flow steps with no citation. Reports do not fail
+linting; errors exit with code 1.
+
+The linter's `--fix` option writes each flow's link footer.
 
 ## Layout
 
@@ -85,8 +111,14 @@ supported too.
 ## Docs
 
 - [Why intent specs](docs/why-intent-specs.md): the argument, evidence and related work.
-- [Writing specs](docs/writing-specs.md): recommendations, with good and bad examples.
+- [Writing specs](docs/writing-specs.md): choose what to record and check the user outcome.
 - [Writing flows](docs/writing-flows.md): personas, steps, citations.
-- [examples/](examples/): a small spec tree, one flow file and a test, which CI lints.
+- [examples/](examples/): a to-do list spec, a flow and illustrative tests, which CI lints.
+
+## Related projects
+
+- [mdschema](https://github.com/jackchuka/mdschema): validate Markdown against a schema.
+- [OpenSpec](https://github.com/Fission-AI/OpenSpec): manage capability specs and change proposals.
+- [GitHub Spec Kit](https://github.com/github/spec-kit): a spec-driven development toolkit.
 
 [CHANGELOG](CHANGELOG.md) · [MIT license](LICENSE)

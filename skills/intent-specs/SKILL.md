@@ -16,19 +16,12 @@ changelog: no proposals, deltas, change folders, sync or archive steps.
 Specs hold behaviour only: no status, design rationale, decisions or tasks. Unknowns and open
 questions go in the issue tracker or a design doc, never in a spec.
 
-The format follows OpenSpec's spec files (RFC 2119 keywords plus scenarios) without its
-change workflow.
-
 ## Layout
 
 - One capability per file, lowercase kebab-case: `docs/specs/<capability>.md`. A capability
   that outgrows 300 lines becomes a folder, `docs/specs/<capability>/index.md` plus area files
-  (`viewed.md`, `reading.md`); `index.md` holds the core requirements.
+  (`active.md`, `completed.md`); `index.md` holds the core requirements.
 - Persona flows live in `docs/flows/<persona>.md` (see the `intent-flows` skill, optional).
-- OpenSpec projects: `openspec/specs/<capability>/spec.md` works with the linter. Follow the
-  project's own layout and schema if it has one.
-- mdschema (optional): copy `references/mdschema.yml` to `docs/specs/.mdschema.yml`. The
-  project owns the copy.
 
 ## Procedure
 
@@ -64,7 +57,7 @@ Skip specs for pure refactors and internal changes with no visible effect.
 
 ## Lint
 
-Run the linter after every spec edit. It covers what schemas miss.
+Run the linter after every spec edit.
 
 ```sh
 npx -y -p github:ABWalters/intent-specs#v0.1.0 intent-specs-lint docs/specs
@@ -80,14 +73,7 @@ Output is `file:line level message`. Errors exit 1 (bad usage exits 2): missing,
 duplicate IDs, compound requirements, files over 500 lines, dangling `covers:` or flow `[id]`
 references, stale flow footers. Reports exit 0: requirements with no `covers:` test, and flow
 steps with no `[id]`. `--fix` only rewrites flow footers. Fix every error and review warnings
-and reports. Do not loosen a schema to make a spec pass unless the user agrees.
-
-Optional structure check: an OpenSpec repo uses `openspec validate --specs --strict`.
-Otherwise mdschema, pinned (`--schema` is required):
-
-```sh
-npx -y @jackchuka/mdschema@0.15.7 check --schema docs/specs/.mdschema.yml 'docs/specs/**/*.md'
-```
+and reports.
 
 ## Further reading
 

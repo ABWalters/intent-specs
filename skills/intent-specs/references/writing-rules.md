@@ -36,11 +36,11 @@ requirement has a trigger or condition, put it first. This is guidance, not lint
 
 | Situation | Opener | Example |
 |---|---|---|
-| Always true | none | The panel SHALL keep drafts after a reload. |
-| An event | When … | When the user presses Submit, the panel SHALL send one message. |
-| A state | While … | While a file is loading, the panel SHALL NOT let it be marked viewed. |
-| A refusal | If …, then … | If the clipboard refuses, then the panel SHALL show the reason. |
-| A feature that may be absent | Where … | Where a prompt box exists, the menu SHALL offer Insert. |
+| Always true | none | The to-do list SHALL retain tasks after a reload. |
+| An event | When … | When the user marks a task complete, the to-do list SHALL move it to Completed. |
+| A state | While … | While the list is loading, the to-do list SHALL NOT let the user complete a task. |
+| A refusal | If …, then … | If a task cannot be reopened, then the to-do list SHALL show the reason. |
+| A feature that may be absent | Where … | Where reminders are available, the to-do list SHALL offer a reminder option. |
 
 ## Template
 

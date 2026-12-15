@@ -20,17 +20,17 @@ Each has a heading ending in a unique ID in a code span, `area.slug` (lowercase,
 allowed, never renamed):
 
 ```md
-### Requirement: Submit message `redline.submit`
+### Requirement: Complete a task `tasks.complete`
 ```
 
-A flow cites that ID as `[redline.submit]`. If the specs don't exist yet, write the flow with
-uncited steps: they are the gap list. Specs are written under the `intent-specs` skill, if
-installed.
+A flow cites that ID as `[tasks.complete]`. You can install this skill on its own, but it
+requires specs to cite. Leave a step uncited if no requirement covers it. Write specs with
+the `intent-specs` skill if it is installed.
 
 ## Layout
 
 - `docs/flows/<persona>.md`: one file per persona, holding many flows. Copy
-  `references/flows-template.md`; a worked file is `references/example-reviewer.md`.
+  `references/flows-template.md`; see the [worked flow][example].
 - The linter finds `docs/flows/` next to a `docs/specs/` folder. An OpenSpec project
   (`openspec/specs/<capability>/spec.md`) works too; keep flows at `openspec/flows/` only if
   the project wants them there, and pass `--flows <dir>`.
@@ -49,7 +49,7 @@ Read `references/flows.md` for the full rules. In short:
   write status words (done, TODO, WIP) in a flow.
 - A flow cites requirements only. It never restates behaviour.
 - **Footer.** The reference-link footer at the end of the file
-  (`[redline.submit]: ../specs/redline/index.md#requirement-submit-message-redlinesubmit`) is
+  (`[tasks.complete]: ../specs/tasks.md#requirement-complete-a-task-taskscomplete`) is
   written only by `--fix`, sorted by ID. Never edit it by hand. After adding, removing or
   renaming a citation, or renaming a requirement, run `--fix`. The anchor is GitHub's slug of
   the requirement heading, ID included, with backticks and the dot dropped.
@@ -84,3 +84,5 @@ npx -y @jackchuka/mdschema@0.15.7 check --schema docs/flows/.mdschema.yml 'docs/
 ## Further reading
 
 - [Writing flows](https://github.com/ABWalters/intent-specs/blob/main/docs/writing-flows.md)
+
+[example]: https://github.com/ABWalters/intent-specs/blob/main/examples/docs/flows/task-list-user.md

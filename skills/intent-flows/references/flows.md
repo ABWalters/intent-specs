@@ -20,25 +20,25 @@ shows a gap in the specs.
 ## Requirements being cited
 
 A requirement is a heading in a spec file whose last token is its ID in a code span:
-``### Requirement: Submit message `redline.submit` ``. IDs are `area.slug`, lowercase with
+``### Requirement: Complete a task `tasks.complete` ``. IDs are `area.slug`, lowercase with
 hyphens, unique across the specs tree and never renamed or reused.
 
 ## Citations and the footer
 
-- Cite with a reference link: `[redline.submit]`. Do not write the URL.
-- The footer is the block of `[redline.submit]: ../specs/redline/index.md#<github-slug>`
+- Cite with a reference link: `[tasks.complete]`. Do not write the URL.
+- The footer is the block of `[tasks.complete]: ../specs/tasks.md#<github-slug>`
   lines at the end of the file. `intent-specs-lint --fix` writes it, sorted by ID. Never edit
   it by hand; after adding, removing or renaming a citation, run `--fix`.
 - The anchor is GitHub's heading slug of the requirement heading, with the ID included and
-  its backticks and dot dropped: ``### Requirement: Submit message `redline.submit` `` becomes
-  `#requirement-submit-message-redlinesubmit`. Renaming a requirement's name changes the
+  its backticks and dot dropped: ``### Requirement: Complete a task `tasks.complete` `` becomes
+  `#requirement-complete-a-task-taskscomplete`. Renaming a requirement's name changes the
   anchor, which `--fix` repairs; the ID never changes.
 
 ## Tests
 
-Tests name the requirement they check with a comment, `covers: redline.submit` (a comma
+Tests name the requirement they check with a comment, `covers: tasks.complete` (a comma
 list covers several). The lint reports requirements no test covers and errors on a `covers:`
-ID that does not exist. A flow step tells you what is specified; a test tells you what is built.
+ID that does not exist. The tag links a test to intent; it does not say whether the test passes.
 
 ## Maintaining
 

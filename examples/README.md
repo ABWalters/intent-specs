@@ -1,12 +1,16 @@
 # Example
 
-A tiny example of intent-specs: one flow, two spec files and one test file that names the
-requirements it covers. Layout: `docs/specs/`, `docs/flows/`, `tests/`.
+A small to-do list example with a [spec](docs/specs/tasks.md), a
+[persona flow](docs/flows/task-list-user.md), and an illustrative
+[test sample](tests/tasks.test.ts). The test snippets show coverage annotations; they do not
+execute product tests.
 
-Lint it from the repo root:
+Lint the example from the repo root:
 
 ```sh
-npx -y -p github:ABWalters/intent-specs#v0.1.0 intent-specs-lint --root examples examples/docs/specs
+npx -y -p github:ABWalters/intent-specs intent-specs-lint --root examples examples/docs/specs
 ```
 
-The expected result is 0 errors, 0 warnings and 3 reports, and exit code 0.
+To use the linter in this checkout instead of fetching it, run `npm run lint:examples`.
+The expected result is 0 errors, 0 warnings and 0 reports, and exit code 0. The linter checks
+the spec, flow and test annotations; it does not run the test snippets.

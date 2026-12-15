@@ -3,28 +3,30 @@ import assert from 'node:assert/strict';
 import { after, describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { assertFinding, lint, removeTrees, tree } from './helpers.mjs';
+import { spec } from './fixtures.mjs';
 
 after(removeTrees);
 
 const EXAMPLE = fileURLToPath(new URL('../../examples/', import.meta.url));
 
 describe('committed example', () => {
-  it('lints clean, with the expected reports', () => {
+  it('lints clean, with no findings', () => {
     const res = lint(EXAMPLE, ['docs/specs']);
     assert.equal(res.code, 0);
-    assert.match(res.summary, /^0 error\(s\), 0 warning\(s\), 3 report\(s\)$/);
-    assertFinding(res, 'report', 'unlinked step: 4. The user is told which comments');
-    assertFinding(res, 'report', 'requirement `redline.insert` has no covers: test');
-    assertFinding(res, 'report', 'requirement `redline.keep-drafts` has no covers: test');
+    assert.deepEqual(res.findings, []);
+    assert.match(res.summary, /^0 error\(s\), 0 warning\(s\), 0 report\(s\)$/);
   });
 });
 
 describe('--summary', () => {
   it('hides report lines and keeps the counts', () => {
-    const res = lint(EXAMPLE, ['docs/specs', '--summary']);
+    const root = tree({ 'docs/specs/example.md': spec() });
+    const normal = lint(root, ['docs/specs']);
+    assertFinding(normal, 'report', 'requirement `redline.submit` has no covers: test');
+    const res = lint(root, ['docs/specs', '--summary']);
     assert.equal(res.code, 0);
     assert.deepEqual(res.findings, []);
-    assert.match(res.summary, /^0 error\(s\), 0 warning\(s\), 3 report\(s\)$/);
+    assert.match(res.summary, /^0 error\(s\), 0 warning\(s\), 1 report\(s\)$/);
   });
 });
 
