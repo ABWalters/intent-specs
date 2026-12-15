@@ -97,8 +97,7 @@ npx skills add ABWalters/intent-specs --skill intent-specs   # just one
 npm run lint:examples
 ```
 
-**After the repository goes public**, you can fetch the linter from GitHub instead. Run it from
-the same directory:
+**From GitHub**, with no checkout. Run it from the same directory:
 
 ```sh
 npx -y -p github:ABWalters/intent-specs intent-specs-lint --root examples examples/docs/specs
