@@ -73,9 +73,13 @@ function scenarioFindings(ctx, heads, h, end) {
     } else {
       names.set(key, s.i);
     }
-    // OpenSpec checks steps only on `Scenario:`-labeled headers.
-    const missing = labeled ? missingSteps(lines, s.i + 1, bodyEnd, fences.inside) : '';
-    if (missing) add(s.i, 'error', `scenario "${sname}" needs ${missing}`);
+    const missing = missingSteps(lines, s.i + 1, bodyEnd, fences.inside);
+    if (missing && labeled) add(s.i, 'error', `scenario "${sname}" needs ${missing}`);
+    else if (missing) {
+      const msg = `heading "${sname}" is not a scenario: it needs ${missing} (or label it ` +
+        '`#### Scenario: <name>` and add the steps)';
+      add(s.i, 'error', msg);
+    }
   }
   return counted;
 }
