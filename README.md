@@ -115,7 +115,9 @@ supported too.
 - [Why intent specs](docs/why-intent-specs.md): the argument, evidence and related work.
 - [Writing specs](docs/writing-specs.md): choose what to record and check the user outcome.
 - [Writing flows](docs/writing-flows.md): personas, steps, citations.
-- [examples/](examples/): a to-do list spec, a flow and illustrative tests, which CI lints.
+- [A worked example](docs/why-the-spec-saves-you.md): two stories where the code alone misleads
+  and the spec settles it.
+- [examples/](examples/): a to-do list glossary, spec, flow and illustrative tests. CI lints it.
 
 ## Related projects
 
