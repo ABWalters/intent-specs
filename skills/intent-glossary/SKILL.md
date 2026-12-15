@@ -17,21 +17,36 @@ No linter, schema or other skill is required.
 - One file per product area: `docs/glossary/<area>.md`. The project may choose another
   location; use the existing one if there is a glossary already.
 - Split a file when it grows past about 100 lines or serves different audiences.
-- Open with a short intro: each term is defined once, and specs, decisions and code use
-  these names.
+- Open with one line: each term is defined once, and others use these names. Do not
+  describe the product; that belongs in the README and AGENTS.md.
 - Group terms in `##` sections (for example Things, Lifecycle, Roles). Order by concept,
-  not alphabet. Use `Term | Meaning` tables.
-- Each term has one owning file. Other files link to it; they do not copy it.
+  not alphabet.
+- Each term has one owning file. Other files link to it by slug; they do not copy it.
+- The glossary does not link to specs, decisions or flows. They link here.
+
+## Entry format
+
+A small app may use a plain `Term | Meaning` table. A large app should use one entry per
+term: a `###` heading, then these fields. Leave a field out only when it is truly empty.
+
+- **Slug:** a stable kebab-case id, equal to the heading anchor. Use it to refer to the
+  term from specs, flows, docs, code comments and links
+  (`docs/glossary/<area>.md#<slug>`). It never changes when the wording changes.
+- **Is:** the concept in 1–3 plain sentences: what it is, what it contains or is for.
+- **Is not:** the neighbouring thing people confuse it with, and why they differ. Only
+  where a real confusion exists.
+- **Replaces:** aliases and older or competing names this term supersedes, to be
+  avoided. Only names that really occur in the code, copy or docs.
+- **Related:** slugs of closely related terms, and how they connect.
 
 See [a worked multi-section glossary](references/orders-glossary.md).
 
-## Writing an entry
+### Checklist for an entry
 
-- Use the canonical term. Name an alias to avoid only if it really occurs in the code,
-  copy or docs.
-- Say what the term is not when that settles a real confusion.
-- Say which parts are stored and which are derived, when that matters.
-- Link to the spec that owns a rule. Do not restate the rule.
+- One canonical term. Aliases go in Replaces, not in new entries.
+- A naming conflict is resolved inside the entries with Is not and Replaces. Do not add a
+  separate "Naming conflicts" section.
+- No rules in the entry. A spec owns the rule and links here by slug.
 - Skip obvious words, code inventories and meanings that only repeat the term.
 - Do not publish a guess. Ask the owner about unresolved choices.
 
@@ -43,10 +58,11 @@ See [a worked multi-section glossary](references/orders-glossary.md).
    questions. Do the top few first, not every word.
 3. **Resolve** each with the owner. Do not treat code names or current copy as proof of
    the intended meaning.
-4. **Record** the agreed terms in the glossary.
-5. **Sweep** specs, flows and code names to the agreed terms. Make this a separate,
-   reviewed change from the glossary entry. If the sweep changes a user-visible label or
-   a product rule, review that as a behaviour change.
+4. **Record** the result in the entries: the chosen term, with Is not and Replaces for
+   the conflict.
+5. **Sweep** specs, flows and code names to the agreed terms, and link them to slugs.
+   Make this a separate, reviewed change from the glossary entry. If the sweep changes a
+   user-visible label or a product rule, review that as a behaviour change.
 
 ## Link it from AGENTS.md (required)
 
@@ -64,7 +80,8 @@ See [before and after](references/orders-glossary.md#agentsmd-line) for a full e
 ## Maintain it
 
 - Update the glossary in the same change that intentionally changes a term's meaning.
+  Keep the slug.
 - A changed term is a vocabulary change. Review it separately from behaviour.
-- Specs and flows use the glossary terms and link to them. They do not define them again.
-  If the project has `intent-specs` or `intent-flows`, their requirements and steps follow
-  this rule; neither skill is needed.
+- Specs and flows use the glossary terms and link to them by slug. They do not define
+  them again. If the project has `intent-specs` or `intent-flows`, their requirements and
+  steps follow this rule; neither skill is needed.

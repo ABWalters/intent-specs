@@ -1,50 +1,89 @@
 # Worked example: an order and fulfilment app
 
-A fictional mid-size app. This is the glossary file `docs/glossary/orders.md`.
+A fictional mid-size app. This is the glossary file `docs/glossary/orders.md`. It has no
+product intro and no links to specs; specs link to it.
 
 ```md
 # Orders glossary
 
-Each term is defined once, here. Specs, decisions and code use these names. Rules live in
-the linked specs; this file only fixes the words.
+Each term is defined once, here. Specs, flows, docs and code use these names.
 
 ## Things
 
-| Term | Meaning |
-|---|---|
-| Order | A customer's request to buy items, as placed at checkout. Stored. It is not a shipment: one order can produce several. |
-| Order line | One product and quantity inside an order. Stored. |
-| Shipment | A group of order lines sent in one parcel with one tracking number. Stored. Do not say "delivery" for this. |
-| Backorder | An order line with no stock yet. Derived from stock levels; never stored on the line. |
+### Order
+
+- **Slug:** `order`
+- **Is:** A customer's request to buy items, as placed at checkout. It holds one or more
+  order lines and is stored.
+- **Is not:** A shipment. One order can produce several shipments.
+- **Replaces:** "purchase", "basket" (after checkout).
+- **Related:** `order-line` (its content), `shipment` (what leaves the warehouse).
+
+### Shipment
+
+- **Slug:** `shipment`
+- **Is:** A group of order lines sent in one parcel with one tracking number. Stored.
+- **Is not:** A delivery. A shipment is what leaves; delivery is when it arrives.
+- **Replaces:** "delivery" (when it means the parcel), "package".
+- **Related:** `order`, `fulfilled`, `delivered`.
+
+### Backorder
+
+- **Slug:** `backorder`
+- **Is:** An order line with no stock yet. Derived from stock levels; never stored on
+  the line.
+- **Related:** `order-line`, `fulfilled`.
 
 ## Lifecycle
 
-| Term | Meaning |
-|---|---|
-| Placed | The order was paid and accepted. Rules: `orders.place` in [the order spec](../specs/orders.md). |
-| Fulfilled | Every order line is in a shipment that has left the warehouse. Derived. It does not mean delivered. |
-| Delivered | The carrier reports that the last shipment arrived. |
-| Cancelled | The order was stopped before any shipment left. After that, use Return. Rules: `orders.cancel`. |
-| Return | A customer sends items back after delivery. It is not a cancellation. |
+### Fulfilled
+
+- **Slug:** `fulfilled`
+- **Is:** Every order line is in a shipment that has left the warehouse. Derived.
+- **Is not:** Delivered. A fulfilled order may still be on its way.
+- **Related:** `shipment`, `delivered`.
+
+### Cancelled
+
+- **Slug:** `cancelled`
+- **Is:** The order was stopped before any shipment left.
+- **Is not:** A return. After a shipment leaves, the customer returns items instead.
+- **Related:** `order`, `return`.
 
 ## Roles
 
-| Term | Meaning |
-|---|---|
-| Customer | The person who places an order. |
-| Picker | Warehouse staff who collect items for a shipment. |
-| Support agent | Staff who change or cancel an order for a customer. A support agent is not an admin. |
+### Support agent
+
+- **Slug:** `support-agent`
+- **Is:** Staff who change or cancel an order for a customer.
+- **Is not:** An admin. A support agent cannot change the product catalogue.
+- **Replaces:** "CS rep", "operator".
+- **Related:** `order`, `cancelled`.
 ```
+
+## How a spec links to it
+
+The spec owns the rule and links to the glossary by slug:
+
+```md
+### Requirement: Cancel an order `orders.cancel`
+
+A [support agent](../glossary/orders.md#support-agent) can cancel an
+[order](../glossary/orders.md#order) until its first
+[shipment](../glossary/orders.md#shipment) leaves the warehouse.
+```
+
+A code comment can use the path form: `docs/glossary/orders.md#fulfilled`.
 
 ## What it shows
 
 - **Sections by concept** (Things, Lifecycle, Roles), not alphabet.
-- **"Not X" clarifications** where people confuse terms: Fulfilled is not Delivered; Return
-  is not a cancellation; an order is not a shipment.
-- **An alias to avoid**: "delivery" appears in old copy for a shipment, so the entry says
-  not to use it. Without such a case, leave aliases out.
-- **Stored or derived** is stated for Backorder and Fulfilled.
-- **Links to specs** own the rules. The glossary names `orders.place` and does not repeat it.
+- **Entries with a stable slug** that equals the heading anchor.
+- **Is not** where people confuse terms: order and shipment, fulfilled and delivered.
+- **Replaces** only for names that occur, such as "delivery" in old copy for a shipment.
+  The conflict is settled in the entry, not in a separate section.
+- **Related** names slugs and says how they connect.
+- **No rules and no spec links** in the glossary. The spec links here.
 
 ## AGENTS.md line
 
