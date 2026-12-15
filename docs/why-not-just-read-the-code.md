@@ -68,7 +68,7 @@ an app:
 
 ```ts
 // covers: tasks.keep-completed
-it("keeps a completed task for 90 days", () => {
+it("never removes a completed task automatically", () => {
   vi.useFakeTimers();
   const list = createTodoList();
   list.add("Buy milk");
@@ -105,7 +105,7 @@ reopened task at the top of the list. The other put it back in its original posi
 followed `tasks.reopen`. Both were fine by the spec, and the app behaved differently
 depending on which run wrote the code.
 
-The gap showed up when someone wrote the flow step "The user reopens Buy milk and sees it
+The gap showed up when someone wrote the flow step "The user reopens the task and sees it
 ...". The sentence could not be finished without a decision.
 
 This was a product decision, so the owner made it: a reopened task goes to the top of the

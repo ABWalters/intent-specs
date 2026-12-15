@@ -32,7 +32,7 @@ describe("tasks", () => {
   });
 
   // covers: tasks.keep-completed
-  it("keeps a completed task for 90 days", () => {
+  it("never removes a completed task automatically", () => {
     vi.useFakeTimers();
     const list = createTodoList();
     list.add("Buy milk");

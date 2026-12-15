@@ -10,8 +10,8 @@ The [to-do list flow][example] follows someone who wants to finish an errand and
 recorded. The main path is short:
 
 ```md
-1. The user marks "Buy milk" complete. [tasks.complete]
-2. The user finds "Buy milk" in Completed. [tasks.complete]
+1. The user marks the task complete. [tasks.complete]
+2. The user finds the task in Completed. [tasks.complete]
 ```
 
 The same requirement covers both steps. If the person checked off the wrong task, they might
@@ -19,7 +19,8 @@ reopen it instead. Write that alternative as an extension of step 2 (`2a`), and 
 `[tasks.reopen]`. This is [Cockburn's use-case shape][cockburn]: a main path plus alternatives
 attached to the step they change.
 
-Describe the person's action, not the position or colour of the checkbox. Keep each product
+Name things by the term the specs use ("the task"), not by sample data. Describe the
+person's action, not the position or colour of the checkbox. Keep each product
 promise in the requirement rather than repeating it in the flow.
 
 ## Check what the journey depends on

@@ -44,7 +44,7 @@ When the user completes a task, the to-do list SHALL show the Active list.
 
 The to-do list SHALL keep a completed task until the user deletes it.
 
-#### Scenario: Old completed task
+#### Scenario: Never removed automatically
 
 - **GIVEN** "Buy milk" was completed 90 days ago
 - **WHEN** the user opens Completed

@@ -45,7 +45,8 @@ requirement has a trigger or condition, put it first. This is guidance, not lint
 ## Scenario values are examples
 
 State the requirement in general terms ("a task"). Scenario values (names, dates, counts) are
-examples; only the requirement text binds. Reuse a few realistic values across scenarios.
+examples; only the requirement text binds. Reuse a few realistic values across scenarios. Code must not special-case an example
+value.
 
 ## Template
 

@@ -8,17 +8,17 @@ Goal: Finish an errand and confirm it is recorded
 
 ### Main success scenario
 
-1. The user marks "Buy milk" complete. [tasks.complete]
+1. The user marks the task complete. [tasks.complete]
 2. The user is back on the Active list. [tasks.after-complete]
-3. The user finds "Buy milk" in Completed. [tasks.complete]
+3. The user finds the task in Completed. [tasks.complete]
 
 ### Extensions
 
 - **3a.** The task was marked complete by mistake:
-  1. The user reopens "Buy milk". [tasks.reopen]
-  2. The user finds "Buy milk" back in Active. [tasks.reopen-position]
+  1. The user reopens the task. [tasks.reopen]
+  2. The user finds the task back in Active. [tasks.reopen-position]
 - **3b.** The user no longer wants a record of the task:
-  1. The user deletes "Buy milk". [tasks.delete]
+  1. The user deletes the task. [tasks.delete]
 
 [tasks.after-complete]: ../specs/tasks.md#requirement-return-to-the-active-list-after-completing-tasksafter-complete
 [tasks.complete]: ../specs/tasks.md#requirement-complete-a-task-taskscomplete
