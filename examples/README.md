@@ -1,9 +1,11 @@
 # Example
 
-A small to-do list example with a [spec](docs/specs/tasks.md), a
+A small to-do list example with a [glossary](GLOSSARY.md), a [spec](docs/specs/tasks.md), a
 [persona flow](docs/flows/task-list-user.md), and an illustrative
 [test sample](tests/tasks.test.ts). The test snippets show coverage annotations; they do not
 execute product tests.
+
+The [case study](../docs/why-not-just-read-the-code.md) walks through two bugs using these files.
 
 Lint the example from the repo root:
 

@@ -50,7 +50,7 @@ Skip specs for pure refactors and internal changes with no visible effect.
   the name changes; a removed requirement's ID is not reused.
 - `#### Scenario: <name>`: at least one per requirement, covering errors and edge cases.
   Bullets with bold keywords: `**GIVEN**`/`**WHEN**`, `**THEN**`, `**AND**`. Outcomes are
-  observable (what the user sees or what is refused); exact values live in the code.
+  observable (what the user sees or what is refused); exact limits and codes live in the code.
 - Size: a file over 300 lines is a warning, over 500 an error. Split by area.
 - Tests cite the requirement they check with a comment, `covers: area.slug` (a comma list
   covers several).

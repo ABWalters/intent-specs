@@ -11,6 +11,8 @@ shows a gap in the specs.
 - `## Flow: <goal>` with a `Goal:` line, then `### Main success scenario` as numbered steps and
   `### Extensions` as lettered items (`3a`, `3b`) naming the condition, each with numbered
   sub-steps.
+- Name things by the term the specs use ("the task"), not by sample data; concrete values
+  belong in scenarios and tests.
 - A step is one sentence of intent, not a UI walkthrough. Cite the requirement that defines it
   as `[area.slug]`, after the sentence or on the next line. One step may cite several.
 - A step with no citation is a coverage gap. Do not mark it; the lint lists it on every run.
