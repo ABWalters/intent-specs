@@ -23,6 +23,10 @@ the decision about how the product should behave with it.
 State the requirement in general terms, such as "a task". Scenario values (names, dates,
 counts) are examples; only the requirement text binds.
 
+The linter skips `README.md` (any case) when it scans a specs or flows folder, so a README can
+hold an index or ID map. Requirement IDs must be unique across the whole `--root` tree, not
+only the files you pass to it.
+
 ## Check the outcome, not the method
 
 Try reading the requirement with someone who hasn't seen the code. Can they tell whether the
