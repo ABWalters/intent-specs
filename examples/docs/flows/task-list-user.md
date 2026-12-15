@@ -16,7 +16,7 @@ Goal: Finish an errand and confirm it is recorded
 
 - **3a.** The task was marked complete by mistake:
   1. The user reopens "Buy milk". [tasks.reopen]
-  2. The user sees "Buy milk" at the top of the Active list. [tasks.reopen-position]
+  2. The user finds "Buy milk" back in Active. [tasks.reopen-position]
 - **3b.** The user no longer wants a record of the task:
   1. The user deletes "Buy milk". [tasks.delete]
 

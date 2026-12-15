@@ -42,6 +42,11 @@ requirement has a trigger or condition, put it first. This is guidance, not lint
 | A refusal | If …, then … | If a task cannot be reopened, then the to-do list SHALL show the reason. |
 | A feature that may be absent | Where … | Where reminders are available, the to-do list SHALL offer a reminder option. |
 
+## Scenario values are examples
+
+State the requirement in general terms ("a task"). Scenario values (names, dates, counts) are
+examples; only the requirement text binds. Reuse a few realistic values across scenarios.
+
 ## Template
 
 `template.md` models no field, size or status detail. Keep it that way when adapting it.

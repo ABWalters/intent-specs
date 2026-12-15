@@ -20,6 +20,9 @@ it. That is the promise in the [example requirement][complete].
 Once you agree on a new behaviour, put it in the spec. The plan can then close without taking
 the decision about how the product should behave with it.
 
+State the requirement in general terms, such as "a task". Scenario values (names, dates,
+counts) are examples; only the requirement text binds.
+
 ## Check the outcome, not the method
 
 Try reading the requirement with someone who hasn't seen the code. Can they tell whether the
