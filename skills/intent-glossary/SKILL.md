@@ -42,8 +42,8 @@ when it is truly empty.
   avoided. Only names that really occur in the code, copy or docs.
 - **Related:** (bullet, last) a link to a term the reader is easily confused with, or needs
   to understand or use this term next. List a confusable term first, and link back from it.
-  Links are untyped and otherwise one-way. Four is a ceiling, not a target. If no link
-  qualifies, drop the field.
+  Write each as a Markdown link, such as `[Order line](#order-line)`. Links are untyped and
+  otherwise one-way. Four is a ceiling, not a target. If no link qualifies, drop the field.
 
 ### Checklist for an entry
 
@@ -61,6 +61,7 @@ By eye or by script:
 - Every Related link resolves to a heading.
 - No Related field has more than four links.
 - Any term named in an Is not is in that entry's Related and lists it back.
+- An entry nothing links to is a hint to check it earns its place, not an error.
 
 ## Process for an existing large app
 
