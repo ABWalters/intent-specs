@@ -1,12 +1,17 @@
 # intent-specs
 
-This gives you three skills you can use to work with your agents and your code base. They keep a
-short, current record of what your product is meant to do, so agents and people build the same
-thing.
+This repo provides three skills for working with agents. They keep your terminology consistent
+and track product intent and key flows alongside the code.
 
 - `intent-specs`: write down the intended behaviour, one requirement per behaviour.
 - `intent-flows`: write down key user flows, citing the requirements they use.
 - `intent-glossary`: one standard set of words for people and agents.
+
+I tried [OpenSpec](https://github.com/Fission-AI/OpenSpec), GitHub Spec Kit and similar tools.
+The one thing I got from them was a canonical set of specs that define how the product
+behaves. That set helps when planning new features, fixing bugs and describing what the app
+does. OpenSpec inspired the format here. If you wonder why not just read the code, see
+[Why not just read the code?](docs/why-not-just-read-the-code.md).
 
 A small linter checks the specs, flows and test tags. The examples below come from the bundled
 [to-do list example](examples/).
@@ -28,6 +33,27 @@ without deleting it.
 - **WHEN** the user marks it complete
 - **THEN** it no longer appears in Active
 - **AND** it appears in Completed
+
+### Requirement: Keep completed tasks `tasks.keep-completed`
+
+The to-do list SHALL keep a completed task until the user deletes it.
+
+#### Scenario: Never removed automatically
+
+- **GIVEN** "Buy milk" was completed 90 days ago
+- **WHEN** the user opens Completed
+- **THEN** "Buy milk" appears in Completed
+
+### Requirement: Place a reopened task `tasks.reopen-position`
+
+When the user reopens a task, the to-do list SHALL put it at the top of the Active list.
+
+#### Scenario: Reopen into a busy list
+
+- **GIVEN** "Call Sam" and "Pay rent" in Active
+- **AND** "Buy milk" in Completed
+- **WHEN** the user reopens "Buy milk"
+- **THEN** the first task in Active is "Buy milk"
 ```
 
 ## intent-flows
@@ -39,9 +65,13 @@ it, so a step with no citation shows a gap in the specs.
 1. The user marks the task complete. [tasks.complete]
 2. The user is back on the Active list. [tasks.after-complete]
 3. The user finds the task in Completed. [tasks.complete]
+
+- **3a.** The task was marked complete by mistake:
+  1. The user reopens the task. [tasks.reopen]
+  2. The user finds the task back in Active. [tasks.reopen-position]
 ```
 
-Excerpt of the "Finish an errand" flow.
+Excerpt of the "Finish an errand" flow: the main steps, then one extension.
 
 ## intent-glossary
 
@@ -56,17 +86,29 @@ stays there until the user deletes it.
 
 - **Is not:** Deleted. A Completed task is kept and visible; a deleted task is gone.
 - **Replaces:** "done" (the name in code and the button label), "finished", "archived".
+
+### Done
+
+The label on the button that completes a task. It names a button, not a state. Specs, flows and
+docs say Completed. Code may keep the name `done`.
+
+- **Is not:** a separate state. It is the same thing as Completed.
+
+### Archive
+
+A storage detail. Code may move a task to an archive, but the user never sees one. The
+product has no archived state.
+
+- **Is not:** Completed. A Completed task is visible and can be reopened. An archive is not
+  something the user can reach.
 ```
 
-Excerpt of the entry.
+Excerpts of three entries, without their Related lines.
 
 ## Why
 
-- [Why intent specs](docs/why-intent-specs.md) gives the reasoning, evidence and related work.
-- [Why not just read the code?](docs/why-not-just-read-the-code.md) shows a bug the code could
-  not explain and the spec could.
-
-You can install each skill on its own. `intent-flows` needs requirements to cite.
+[Why intent specs](docs/why-intent-specs.md) gives the reasoning, evidence and related work. You
+can install each skill on its own. `intent-flows` needs requirements to cite.
 
 ## Install
 
@@ -120,8 +162,8 @@ linting; errors exit with code 1. The `--fix` option writes each flow's link foo
 Default layout in your project: `docs/specs/<capability>.md` and `docs/flows/<persona>.md`.
 OpenSpec's `openspec/specs/<capability>/spec.md` layout works too.
 
-[OpenSpec](https://github.com/Fission-AI/OpenSpec) inspired the format. Related projects:
-[mdschema](https://github.com/jackchuka/mdschema),
-[GitHub Spec Kit](https://github.com/github/spec-kit).
+Related projects: [OpenSpec](https://github.com/Fission-AI/OpenSpec),
+[GitHub Spec Kit](https://github.com/github/spec-kit),
+[mdschema](https://github.com/jackchuka/mdschema).
 
 [CHANGELOG](CHANGELOG.md) · [MIT license](LICENSE)
