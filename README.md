@@ -1,6 +1,6 @@
 # intent-specs
 
-Two agent skills for keeping a short, current spec of what your product is meant to do, and a
+Agent skills for keeping a short, current spec of what your product is meant to do, and a
 linter that checks it.
 
 An intent spec records what the product should do, one requirement per behaviour, each with
@@ -17,15 +17,17 @@ place for behaviour specs without adopting a full spec-driven process. See
 |---|---|
 | `intent-specs` | Write, update and lint requirements: IDs, scenarios, `covers:` tags. |
 | `intent-flows` | Write persona flows that cite requirements, so gaps in the specs show up. |
+| `intent-glossary` | Optional. Keep one canonical name per product term, for specs, flows, docs and code. |
 
 You can install the skills independently. `intent-flows` still needs requirements to cite, but
-you do not need the `intent-specs` skill if those specs already exist.
+you do not need the `intent-specs` skill if those specs already exist. `intent-glossary` is
+optional and needs no Node or linter.
 
 ## Install
 
 The GitHub-based install commands are for after the repository goes public.
 
-**Any agent, via [skills](https://skills.sh)** (pick either or both when prompted):
+**Any agent, via [skills](https://skills.sh)** (pick any when prompted):
 
 ```sh
 npx skills add ABWalters/intent-specs
@@ -41,7 +43,7 @@ npx skills add ABWalters/intent-specs --skill intent-specs   # just one
 /plugin install intent@intent-specs       # both
 ```
 
-**OpenCode and others, by hand.** Copy `skills/intent-specs` and/or `skills/intent-flows` into
+**OpenCode and others, by hand.** Copy `skills/intent-specs`, `skills/intent-flows` and/or `skills/intent-glossary` into
 `~/.agents/skills/`. OpenCode reads that folder.
 
 ## 60-second example
