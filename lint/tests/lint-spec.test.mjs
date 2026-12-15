@@ -79,6 +79,42 @@ describe('requirement IDs', () => {
   });
 });
 
+describe('duplicate IDs across the whole root', () => {
+  const files = {
+    'docs/specs/redline/index.md': spec(),
+    'docs/specs/redline/viewed.md': spec(),
+  };
+
+  it('a selected file that reuses an ID from an unselected file is an error', () => {
+    const res = lint(tree(files), ['docs/specs/redline/viewed.md']);
+    assert.equal(res.code, 1);
+    assertFinding(res, 'error', 'duplicate requirement ID `redline.submit`');
+    assertFinding(res, 'error', 'first at docs/specs/redline/index.md:');
+    assert.ok(res.findings.some((l) => l.startsWith('docs/specs/redline/viewed.md:')));
+  });
+
+  it('a duplicate between two unselected files is not reported', () => {
+    const other = spec({ heading: 'Other `redline.other`' });
+    const root = tree({ ...files, 'docs/specs/other.md': other });
+    const res = lint(root, ['docs/specs/other.md']);
+    assert.equal(res.code, 0);
+    assertNoFinding(res, 'duplicate');
+  });
+});
+
+describe('README files', () => {
+  it('a README.md in the specs folder is not parsed as a spec', () => {
+    const root = tree({
+      'docs/specs/redline/index.md': spec(),
+      'docs/specs/README.md': '# ID map\n\n- `redline.submit`\n',
+      'docs/specs/redline/readme.md': '# Index\n',
+    });
+    const res = lint(root);
+    assert.equal(res.code, 0);
+    assert.equal(res.summary, '0 error(s), 0 warning(s), 1 report(s)');
+  });
+});
+
 describe('layout', () => {
   it('folder and flat files are all linted', () => {
     const root = tree({
@@ -107,6 +143,27 @@ describe('layout', () => {
     const res = lint(tree({ 'docs/specs/redline/index.md': spec() }));
     assert.equal(res.code, 0);
     assertNoFinding(res, 'no requirements');
+  });
+});
+
+describe('scenario headings', () => {
+  const withScenario = (block) => spec().replace(/#### Scenario: Submit[\s\S]*$/, block);
+
+  it('an unlabelled #### heading without WHEN and THEN steps is an error', () => {
+    const root = tree({
+      'docs/specs/example.md': withScenario('#### Notes\n\nThe button sits at the top.\n'),
+    });
+    const res = lint(root);
+    assert.equal(res.code, 1);
+    assertFinding(res, 'error', 'heading "Notes" is not a scenario');
+    assertFinding(res, 'error', 'a WHEN or GIVEN step and a THEN step');
+  });
+
+  it('an unlabelled #### heading with all the steps still counts as a scenario', () => {
+    const steps = '#### Submit\n\n- **WHEN** the user presses Submit\n- **THEN** one message\n';
+    const res = lint(tree({ 'docs/specs/example.md': withScenario(steps) }));
+    assert.equal(res.code, 0);
+    assert.equal(res.summary, '0 error(s), 0 warning(s), 1 report(s)');
   });
 });
 

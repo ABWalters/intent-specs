@@ -1,21 +1,38 @@
 // Runs every check over a specs tree and its flows and tests. Returns findings; the caller
 // prints them and picks the exit code.
+import { relative, resolve } from 'node:path';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { scanCovers } from './covers.mjs';
 import { defaultFlowDirs, flowFiles, specFiles, specTreeFiles } from './files.mjs';
 import { lintFlow } from './flows.mjs';
 import { lintSpec } from './spec.mjs';
 
-function collectSpecs(specArgs) {
+// Every requirement in the spec tree, plus those in files outside the selection by ID.
+function readTree(root, selectedFiles) {
+  const reqs = [];
+  const outside = new Map();
+  for (const file of specTreeFiles(root)) {
+    for (const req of lintSpec(file, readFileSync(file, 'utf8')).requirements) {
+      reqs.push(req);
+      if (!selectedFiles.has(resolve(file)) && !outside.has(req.id)) outside.set(req.id, req);
+    }
+  }
+  return { reqs, outside };
+}
+
+// A selected requirement may not reuse an ID from an earlier selected file or from any other
+// spec file under the root.
+function collectSpecs(files, outside) {
   const findings = [];
   const ids = new Map();
-  for (const file of specFiles(specArgs)) {
+  for (const file of files) {
     const result = lintSpec(file, readFileSync(file, 'utf8'));
     findings.push(...result.findings);
     for (const req of result.requirements) {
-      const first = ids.get(req.id);
+      const first = ids.get(req.id) ?? outside.get(req.id);
       if (first) {
-        const msg = `duplicate requirement ID \`${req.id}\` (first at ${first.file}:${first.line})`;
+        const at = `${relative('', first.file)}:${first.line}`;
+        const msg = `duplicate requirement ID \`${req.id}\` (first at ${at})`;
         findings.push({ file: req.file, line: req.line, level: 'error', msg });
       } else {
         ids.set(req.id, req);
@@ -42,13 +59,9 @@ function lintFlows(dirs, ids, fix) {
 
 // Requirements across the whole root, so refs to other specs resolve. The selected files win
 // on a shared ID, so their own locations are used for footer links.
-function treeIds(root, selected) {
+function treeIds(reqs, selected) {
   const ids = new Map();
-  for (const file of specTreeFiles(root)) {
-    for (const req of lintSpec(file, readFileSync(file, 'utf8')).requirements) {
-      if (!ids.has(req.id)) ids.set(req.id, req);
-    }
-  }
+  for (const req of reqs) if (!ids.has(req.id)) ids.set(req.id, req);
   for (const [id, req] of selected) ids.set(id, req);
   return ids;
 }
@@ -77,8 +90,10 @@ function lintTests(root, paths, { all, selected }) {
 }
 
 export function lintTree({ specArgs, flowDirs, testPaths, root, fix }) {
-  const specs = collectSpecs(specArgs);
-  const all = treeIds(root, specs.ids);
+  const files = specFiles(specArgs);
+  const tree = readTree(root, new Set(files.map((f) => resolve(f))));
+  const specs = collectSpecs(files, tree.outside);
+  const all = treeIds(tree.reqs, specs.ids);
   const dirs = flowDirs.length ? flowDirs : defaultFlowDirs(specArgs);
   return [
     ...specs.findings,

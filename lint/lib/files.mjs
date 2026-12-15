@@ -3,6 +3,8 @@ import { existsSync, readdirSync, statSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 
 const hidden = (f) => f.split(sep).some((p) => p.startsWith('.'));
+// A README is an index or ID map, never a spec or a flow.
+const isReadme = (f) => basename(f).toLowerCase() === 'readme.md';
 
 // Every file below a dir, skipping hidden entries and node_modules.
 function* walk(dir) {
@@ -21,7 +23,7 @@ export function missingPath(arg) {
 function markdownIn(dir, only) {
   const found = readdirSync(dir, { recursive: true }).map(String);
   return found
-    .filter((f) => !hidden(f) && (only ? basename(f) === only : f.endsWith('.md')))
+    .filter((f) => !hidden(f) && !isReadme(f) && (only ? basename(f) === only : f.endsWith('.md')))
     .map((f) => join(dir, f))
     .filter((f) => statSync(f).isFile())
     .sort();
@@ -29,7 +31,7 @@ function markdownIn(dir, only) {
 
 // A file is used as given. A directory under an `openspec/` path yields its spec.md files;
 // any other directory yields its *.md files, at any depth (folder capabilities: index.md
-// plus area files).
+// plus area files), except README.md.
 export function specFiles(args) {
   return args.flatMap((arg) => {
     if (!statSync(arg).isDirectory()) return [arg];
@@ -43,7 +45,7 @@ export function specTreeFiles(root) {
   return [...walk(root)]
     .filter((f) => {
       const parts = relative(root, f).split(sep);
-      if (!f.endsWith('.md')) return false;
+      if (!f.endsWith('.md') || isReadme(f)) return false;
       return parts.includes('specs') || (parts.includes('openspec') && basename(f) === 'spec.md');
     })
     .sort();
