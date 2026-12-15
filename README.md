@@ -70,8 +70,6 @@ You can install each skill on its own. `intent-flows` needs requirements to cite
 
 ## Install
 
-The GitHub-based install commands are for after the repository goes public.
-
 **Any agent, via [skills](https://skills.sh)** (pick any when prompted):
 
 ```sh
