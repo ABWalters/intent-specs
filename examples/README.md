@@ -5,7 +5,7 @@ A small to-do list example with a [glossary](GLOSSARY.md), a [spec](docs/specs/t
 [test sample](tests/tasks.test.ts). The test snippets show coverage annotations; they do not
 execute product tests.
 
-The [case study](../docs/why-the-spec-saves-you.md) walks through two bugs using these files.
+The [case study](../docs/why-not-just-read-the-code.md) walks through two bugs using these files.
 
 Lint the example from the repo root:
 
