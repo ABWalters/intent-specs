@@ -19,7 +19,7 @@ belong in specs and user action sequences in flows. No linter or schema is requi
   describe the product; that belongs in the README and AGENTS.md.
 - Group terms in `##` sections (for example Things, Lifecycle, Roles). Order by concept,
   not alphabet.
-- Each term has one owning file. Other files link to it by slug; they do not copy it.
+- Each term has one owning file. Other files link to it; they do not copy it.
 - The glossary does not link to specs, decisions or flows. They link here.
 
 ## Entry format
@@ -28,44 +28,39 @@ A small app may use a plain `Term | Meaning` table. A large app should use one e
 term, as in [the worked example](references/orders-glossary.md). Leave a part out only
 when it is truly empty.
 
-- **Heading with slug:** `### Storyboard (storyboard)`. The slug in parentheses is the
-  kebab-case of the term name, unless a different stable id is genuinely needed. It never
-  changes when the wording changes. Put an anchor line directly above the heading, so
-  `docs/glossary/<area>.md#<slug>` works (GitHub builds anchors from the whole heading):
-
-  ```md
-  <a id="storyboard"></a>
-  ### Storyboard (storyboard)
-  ```
-
-  Specs, flows, docs and code refer to the term by that link.
+- **Heading:** `### Story file`. The slug is the anchor GitHub infers from the heading
+  (`#story-file`), so there is no Slug field and no HTML. Link as
+  `docs/glossary/<area>.md#story-file` from specs, flows, docs, code and Related. Name the
+  heading so it infers a clean slug: avoid punctuation, and write a literal form such as a
+  path inside the definition. Renaming a heading changes the slug. Treat a rename as a
+  vocabulary change and sweep the links.
 - **Definition:** a plain paragraph under the heading, 1–3 sentences: what the term is,
   what it contains or is for. It has no label.
 - **Is not:** (bullet) the neighbouring thing people confuse it with, and why they differ.
   Only where a real confusion exists.
 - **Replaces:** (bullet) aliases and older or competing names this term supersedes, to be
   avoided. Only names that really occur in the code, copy or docs.
-- **Related:** (bullet, last) at most four slugs the reader most needs next, starting
-  with any term this one is easily confused with, and list this entry back on that term.
-  Links are untyped and otherwise one-way. Every entry is linked from at least one other.
+- **Related:** (bullet, last) a link to a term the reader is easily confused with, or needs
+  to understand or use this term next. List a confusable term first, and link back from it.
+  Links are untyped and otherwise one-way. Four is a ceiling, not a target. If no link
+  qualifies, drop the field.
 
 ### Checklist for an entry
 
 - One canonical term. Aliases go in Replaces, not in new entries.
-- A naming conflict is resolved inside the entries with Is not and Replaces. Do not add a
-  separate "Naming conflicts" section. When a conflict names two terms, put each in the
-  other's Related.
-- No rules in the entry. A spec owns the rule and links here by slug.
+- Settle a naming conflict inside the entries with Is not and Replaces, not in a separate
+  "Naming conflicts" section. When a conflict names two terms, put each in the other's
+  Related.
+- No rules in the entry. A spec owns the rule and links here.
 - Skip obvious words and meanings that only repeat the term. Do not publish a guess.
 
 ### Checks
 
 By eye or by script:
 
-- Every Related slug exists as a heading.
-- No Related field has more than four slugs.
+- Every Related link resolves to a heading.
+- No Related field has more than four links.
 - Any term named in an Is not is in that entry's Related and lists it back.
-- No entry is orphaned: each is in another entry's Related.
 
 ## Process for an existing large app
 
@@ -77,7 +72,7 @@ By eye or by script:
    the intended meaning.
 4. **Record** the result in the entries: the chosen term, with Is not and Replaces for
    the conflict.
-5. **Sweep** specs, flows and code names to the agreed terms, and link them to slugs.
+5. **Sweep** specs, flows and code names to the agreed terms, and link them to the glossary.
    Make this a separate, reviewed change from the glossary entry. If the sweep changes a
    user-visible label or a product rule, review that as a behaviour change.
 
@@ -97,7 +92,6 @@ See [before and after](references/orders-glossary.md#agentsmd-line).
 ## Maintain it
 
 - Update the glossary in the same change that intentionally changes a term's meaning.
-  Keep the slug.
 - A changed term is a vocabulary change. Review it separately from behaviour.
-- Specs and flows use the glossary terms and link to them by slug. They do not define
+- Specs and flows use the glossary terms and link to them. They do not define
   them again. This holds with or without `intent-specs` and `intent-flows`.

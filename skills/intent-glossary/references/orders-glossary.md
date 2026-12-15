@@ -10,90 +10,81 @@ Each term is defined once, here. Specs, flows, docs and code use these names.
 
 ## Things
 
-<a id="order"></a>
-### Order (order)
+### Order
 
-A customer's request to buy items, as placed at checkout. It holds one or more order lines and is stored.
+A customer's request to buy items, as placed at checkout. It holds one or more order
+lines and is stored.
 
 - **Is not:** A shipment. One order can produce several shipments.
 - **Replaces:** "purchase", "basket" (after checkout).
-- **Related:** `shipment`, `order-line`.
+- **Related:** [Shipment](#shipment), [Order line](#order-line).
 
-<a id="order-line"></a>
-### Order line (order-line)
+### Order line
 
 One product and quantity inside an order. Stored.
 
-- **Related:** `order`, `backorder`, `shipment`.
+- **Related:** [Order](#order).
 
-<a id="shipment"></a>
-### Shipment (shipment)
+### Shipment
 
 A group of order lines sent in one parcel with one tracking number. Stored.
 
 - **Is not:** An order. A shipment is what leaves the warehouse.
 - **Replaces:** "delivery" (when it means the parcel), "package".
-- **Related:** `order`, `order-line`, `fulfilled`, `delivered`.
+- **Related:** [Order](#order).
 
-<a id="backorder"></a>
-### Backorder (backorder)
+### Backorder
 
 An order line with no stock yet. Derived from stock levels; never stored on the line.
 
-- **Related:** `order-line`, `fulfilled`.
+- **Related:** [Order line](#order-line).
 
 ## Lifecycle
 
-<a id="fulfilled"></a>
-### Fulfilled (fulfilled)
+### Fulfilled
 
 Every order line is in a shipment that has left the warehouse. Derived.
 
 - **Is not:** Delivered. A fulfilled order may still be on its way.
-- **Related:** `delivered`, `shipment`, `backorder`.
+- **Related:** [Delivered](#delivered).
 
-<a id="delivered"></a>
-### Delivered (delivered)
+### Delivered
 
 The carrier reports that the last shipment of an order arrived.
 
 - **Is not:** Fulfilled. Delivered needs the parcel to arrive, not only to leave.
-- **Related:** `fulfilled`, `shipment`.
+- **Related:** [Fulfilled](#fulfilled).
 
-<a id="cancelled"></a>
-### Cancelled (cancelled)
+### Cancelled
 
 The order was stopped before any shipment left.
 
 - **Is not:** A return. After a shipment leaves, the customer returns items instead.
-- **Related:** `return`, `order`.
+- **Related:** [Return](#return).
 
-<a id="return"></a>
-### Return (return)
+### Return
 
 A customer sends items back after delivery.
 
 - **Is not:** Cancelled. A cancellation happens before anything ships.
-- **Related:** `cancelled`, `delivered`.
+- **Related:** [Cancelled](#cancelled).
 
 ## Roles
 
-<a id="support-agent"></a>
-### Support agent (support-agent)
+### Support agent
 
 Staff who change or cancel an order for a customer.
 
 - **Is not:** An admin. A support agent cannot change the product catalogue.
 - **Replaces:** "CS rep", "operator".
-- **Related:** `admin`, `cancelled`.
+- **Related:** [Admin](#admin).
 
-<a id="admin"></a>
-### Admin (admin)
+### Admin
 
 Staff who manage the product catalogue and staff accounts.
 
 - **Is not:** A support agent. An admin does not handle customer orders.
-- **Related:** `support-agent`.
+- **Related:** [Support agent](#support-agent).
 ```
 
 ## How a spec links to it
@@ -108,19 +99,18 @@ A [support agent](../glossary/orders.md#support-agent) can cancel an
 [shipment](../glossary/orders.md#shipment) leaves the warehouse.
 ```
 
-A code comment can use the path form: `docs/glossary/orders.md#fulfilled`.
+A code comment can use the path form: `docs/glossary/orders.md#fulfilled`. The slug is the
+anchor GitHub infers from the heading, so renaming a heading is a vocabulary change.
 
 ## What it shows
 
 - **Sections by concept** (Things, Lifecycle, Roles), not alphabet.
-- **Entries with a stable slug** in the heading, with an anchor line above it.
+- **Plain headings** (`### Order line` is `#order-line`): no slug field, no HTML.
 - **Is not** where people confuse terms: order and shipment, fulfilled and delivered.
 - **Replaces** only for names that occur, such as "delivery" in old copy for a shipment.
   The conflict is settled in the entry, not in a separate section.
-
-- **Related** has at most four slugs, starts with the confusable term, and is mirrored:
-  order and shipment list each other, as do fulfilled and delivered. Every entry is linked
-  from another.
+- **Related** only where a link helps: confusable pairs link both ways, and Order line
+  links to Order. Backorder links out but nothing links to it, and that is fine.
 - **No rules and no spec links** in the glossary. The spec links here.
 
 ## AGENTS.md line
