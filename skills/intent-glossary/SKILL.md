@@ -7,10 +7,8 @@ license: MIT
 # intent-glossary
 
 A glossary is a real file in the project that says what each product term means. It keeps
-people, specs, flows, UI copy and code on the same names. It holds vocabulary only. Rules
-and outcomes belong in specs; sequences of user actions belong in flows.
-
-No linter, schema or other skill is required.
+people, specs, flows, UI copy and code on the same names. It holds vocabulary only: rules
+belong in specs and user action sequences in flows. No linter or schema is required.
 
 ## Layout
 
@@ -40,23 +38,34 @@ when it is truly empty.
   ### Storyboard (storyboard)
   ```
 
-  Refer to the term by that link from specs, flows, docs, code comments and links.
+  Specs, flows, docs and code refer to the term by that link.
 - **Definition:** a plain paragraph under the heading, 1–3 sentences: what the term is,
   what it contains or is for. It has no label.
 - **Is not:** (bullet) the neighbouring thing people confuse it with, and why they differ.
   Only where a real confusion exists.
 - **Replaces:** (bullet) aliases and older or competing names this term supersedes, to be
   avoided. Only names that really occur in the code, copy or docs.
-- **Related:** (bullet) slugs of closely related terms, and how they connect.
+- **Related:** (bullet, last) at most four slugs the reader most needs next, starting
+  with any term this one is easily confused with, and list this entry back on that term.
+  Links are untyped and otherwise one-way. Every entry is linked from at least one other.
 
 ### Checklist for an entry
 
 - One canonical term. Aliases go in Replaces, not in new entries.
 - A naming conflict is resolved inside the entries with Is not and Replaces. Do not add a
-  separate "Naming conflicts" section.
+  separate "Naming conflicts" section. When a conflict names two terms, put each in the
+  other's Related.
 - No rules in the entry. A spec owns the rule and links here by slug.
-- Skip obvious words, code inventories and meanings that only repeat the term.
-- Do not publish a guess. Ask the owner about unresolved choices.
+- Skip obvious words and meanings that only repeat the term. Do not publish a guess.
+
+### Checks
+
+By eye or by script:
+
+- Every Related slug exists as a heading.
+- No Related field has more than four slugs.
+- Any term named in an Is not is in that entry's Related and lists it back.
+- No entry is orphaned: each is in another entry's Related.
 
 ## Process for an existing large app
 
@@ -83,7 +92,7 @@ governs the area. Point at each glossary file. For example:
   [Orders glossary](docs/glossary/orders.md) and update it when semantics intentionally change.
 ```
 
-See [before and after](references/orders-glossary.md#agentsmd-line) for a full example.
+See [before and after](references/orders-glossary.md#agentsmd-line).
 
 ## Maintain it
 
@@ -91,5 +100,4 @@ See [before and after](references/orders-glossary.md#agentsmd-line) for a full e
   Keep the slug.
 - A changed term is a vocabulary change. Review it separately from behaviour.
 - Specs and flows use the glossary terms and link to them by slug. They do not define
-  them again. If the project has `intent-specs` or `intent-flows`, their requirements and
-  steps follow this rule; neither skill is needed.
+  them again. This holds with or without `intent-specs` and `intent-flows`.

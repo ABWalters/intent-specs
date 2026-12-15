@@ -13,27 +13,32 @@ Each term is defined once, here. Specs, flows, docs and code use these names.
 <a id="order"></a>
 ### Order (order)
 
-A customer's request to buy items, as placed at checkout. It holds one or more
-order lines and is stored.
+A customer's request to buy items, as placed at checkout. It holds one or more order lines and is stored.
 
 - **Is not:** A shipment. One order can produce several shipments.
 - **Replaces:** "purchase", "basket" (after checkout).
-- **Related:** `order-line` (its content), `shipment` (what leaves the warehouse).
+- **Related:** `shipment`, `order-line`.
+
+<a id="order-line"></a>
+### Order line (order-line)
+
+One product and quantity inside an order. Stored.
+
+- **Related:** `order`, `backorder`, `shipment`.
 
 <a id="shipment"></a>
 ### Shipment (shipment)
 
 A group of order lines sent in one parcel with one tracking number. Stored.
 
-- **Is not:** A delivery. A shipment is what leaves; delivery is when it arrives.
+- **Is not:** An order. A shipment is what leaves the warehouse.
 - **Replaces:** "delivery" (when it means the parcel), "package".
-- **Related:** `order`, `fulfilled`, `delivered`.
+- **Related:** `order`, `order-line`, `fulfilled`, `delivered`.
 
 <a id="backorder"></a>
 ### Backorder (backorder)
 
-An order line with no stock yet. Derived from stock levels; never stored on
-the line.
+An order line with no stock yet. Derived from stock levels; never stored on the line.
 
 - **Related:** `order-line`, `fulfilled`.
 
@@ -45,7 +50,15 @@ the line.
 Every order line is in a shipment that has left the warehouse. Derived.
 
 - **Is not:** Delivered. A fulfilled order may still be on its way.
-- **Related:** `shipment`, `delivered`.
+- **Related:** `delivered`, `shipment`, `backorder`.
+
+<a id="delivered"></a>
+### Delivered (delivered)
+
+The carrier reports that the last shipment of an order arrived.
+
+- **Is not:** Fulfilled. Delivered needs the parcel to arrive, not only to leave.
+- **Related:** `fulfilled`, `shipment`.
 
 <a id="cancelled"></a>
 ### Cancelled (cancelled)
@@ -53,7 +66,15 @@ Every order line is in a shipment that has left the warehouse. Derived.
 The order was stopped before any shipment left.
 
 - **Is not:** A return. After a shipment leaves, the customer returns items instead.
-- **Related:** `order`, `return`.
+- **Related:** `return`, `order`.
+
+<a id="return"></a>
+### Return (return)
+
+A customer sends items back after delivery.
+
+- **Is not:** Cancelled. A cancellation happens before anything ships.
+- **Related:** `cancelled`, `delivered`.
 
 ## Roles
 
@@ -64,7 +85,15 @@ Staff who change or cancel an order for a customer.
 
 - **Is not:** An admin. A support agent cannot change the product catalogue.
 - **Replaces:** "CS rep", "operator".
-- **Related:** `order`, `cancelled`.
+- **Related:** `admin`, `cancelled`.
+
+<a id="admin"></a>
+### Admin (admin)
+
+Staff who manage the product catalogue and staff accounts.
+
+- **Is not:** A support agent. An admin does not handle customer orders.
+- **Related:** `support-agent`.
 ```
 
 ## How a spec links to it
@@ -89,7 +118,9 @@ A code comment can use the path form: `docs/glossary/orders.md#fulfilled`.
 - **Replaces** only for names that occur, such as "delivery" in old copy for a shipment.
   The conflict is settled in the entry, not in a separate section.
 
-- **Related** names slugs and says how they connect.
+- **Related** has at most four slugs, starts with the confusable term, and is mirrored:
+  order and shipment list each other, as do fulfilled and delivered. Every entry is linked
+  from another.
 - **No rules and no spec links** in the glossary. The spec links here.
 
 ## AGENTS.md line
