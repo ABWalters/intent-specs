@@ -27,19 +27,27 @@ No linter, schema or other skill is required.
 ## Entry format
 
 A small app may use a plain `Term | Meaning` table. A large app should use one entry per
-term: a `###` heading, then these fields. Leave a field out only when it is truly empty.
+term, as in [the worked example](references/orders-glossary.md). Leave a part out only
+when it is truly empty.
 
-- **Slug:** a stable kebab-case id, equal to the heading anchor. Use it to refer to the
-  term from specs, flows, docs, code comments and links
-  (`docs/glossary/<area>.md#<slug>`). It never changes when the wording changes.
-- **Is:** the concept in 1–3 plain sentences: what it is, what it contains or is for.
-- **Is not:** the neighbouring thing people confuse it with, and why they differ. Only
-  where a real confusion exists.
-- **Replaces:** aliases and older or competing names this term supersedes, to be
+- **Heading with slug:** `### Storyboard (storyboard)`. The slug in parentheses is the
+  kebab-case of the term name, unless a different stable id is genuinely needed. It never
+  changes when the wording changes. Put an anchor line directly above the heading, so
+  `docs/glossary/<area>.md#<slug>` works (GitHub builds anchors from the whole heading):
+
+  ```md
+  <a id="storyboard"></a>
+  ### Storyboard (storyboard)
+  ```
+
+  Refer to the term by that link from specs, flows, docs, code comments and links.
+- **Definition:** a plain paragraph under the heading, 1–3 sentences: what the term is,
+  what it contains or is for. It has no label.
+- **Is not:** (bullet) the neighbouring thing people confuse it with, and why they differ.
+  Only where a real confusion exists.
+- **Replaces:** (bullet) aliases and older or competing names this term supersedes, to be
   avoided. Only names that really occur in the code, copy or docs.
-- **Related:** slugs of closely related terms, and how they connect.
-
-See [a worked multi-section glossary](references/orders-glossary.md).
+- **Related:** (bullet) slugs of closely related terms, and how they connect.
 
 ### Checklist for an entry
 
