@@ -1,7 +1,5 @@
 # Entry template
 
-Copy this into `GLOSSARY.md`. Replace the placeholders. Delete any part that is empty.
-
 ```md
 ## <Section: a group of related concepts>
 

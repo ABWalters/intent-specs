@@ -69,7 +69,7 @@ By eye or by script:
 - Specs and flows use the glossary terms and link to them. They do not define them again.
   This holds with or without `intent-specs` and `intent-flows`.
 
-## Start from the repo you have
+## Add a glossary
 
-- The repo already has specs, code and copy: [existing app](references/existing-app.md).
-- The repo has no glossary yet: [new repo](references/new-repo.md).
+For a new project or a large existing app, follow
+[add a glossary to a project](references/add-a-glossary.md).
