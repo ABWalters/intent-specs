@@ -18,7 +18,6 @@ order lines and is stored.
 
 - **Is not:** A shipment. One order can produce several shipments.
 - **Replaces:** "purchase", "basket" (after checkout).
-
 - **Related:** `order-line` (its content), `shipment` (what leaves the warehouse).
 
 <a id="shipment"></a>
@@ -28,7 +27,6 @@ A group of order lines sent in one parcel with one tracking number. Stored.
 
 - **Is not:** A delivery. A shipment is what leaves; delivery is when it arrives.
 - **Replaces:** "delivery" (when it means the parcel), "package".
-
 - **Related:** `order`, `fulfilled`, `delivered`.
 
 <a id="backorder"></a>
@@ -66,7 +64,6 @@ Staff who change or cancel an order for a customer.
 
 - **Is not:** An admin. A support agent cannot change the product catalogue.
 - **Replaces:** "CS rep", "operator".
-
 - **Related:** `order`, `cancelled`.
 ```
 
@@ -88,7 +85,6 @@ A code comment can use the path form: `docs/glossary/orders.md#fulfilled`.
 
 - **Sections by concept** (Things, Lifecycle, Roles), not alphabet.
 - **Entries with a stable slug** in the heading, with an anchor line above it.
-
 - **Is not** where people confuse terms: order and shipment, fulfilled and delivered.
 - **Replaces** only for names that occur, such as "delivery" in old copy for a shipment.
   The conflict is settled in the entry, not in a separate section.
