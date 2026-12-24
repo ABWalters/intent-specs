@@ -5,6 +5,16 @@ intent-specs is a set of agent skills, plus a linter, for writing behaviour spec
 Use the example glossary names (Task, Active, Completed) from
 [examples/GLOSSARY.md](examples/GLOSSARY.md).
 
+## Public repo
+
+This repo is public (or will be).
+
+- Keep personal config, details and data out of everything, including mocks, designs, fixtures
+  and sample data. Use made-up examples.
+- Never commit secrets or personal or sensitive information.
+- Design secrets handling, CI workflows and automation to resist attack, including from
+  untrusted pull requests and input.
+
 ## Layout
 
 - `skills/`: the `intent-specs`, `intent-flows` and `intent-glossary` skills.
