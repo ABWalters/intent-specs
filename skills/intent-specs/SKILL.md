@@ -27,7 +27,11 @@ questions go in the issue tracker or a design doc, never in a spec.
 
 1. **Read first.** Find the specs covering the area (grep requirement names and IDs). If code
    and spec disagree, decide which is wrong, fix it, and say which.
+   If a bug report asks for behaviour that a requirement rules out, quote the requirement and
+   ask the user which is intended before you change either.
 2. **New capability:** copy `references/template.md`; keep the title `# <Name> Specification`.
+   Code is not proof of intent: when you write specs for existing behaviour, list anything only
+   the code supports and ask the user to confirm it before you add it.
 3. **Merge a story or change.** Fold its behaviour into the capability's requirements in the
    same PR that ships it, then drop the narrative: no "As a…" text, no per-story spec. Edit in
    place; no ADDED, MODIFIED, REMOVED or "previously" markers.

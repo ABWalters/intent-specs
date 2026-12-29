@@ -7,6 +7,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- `intent-specs` asks before changing a requirement that a bug report contradicts.
+- `intent-specs` asks you to confirm behaviour found only in code before adding it to a spec.
 - The linter skips `README.md` (any case) when it scans a specs or flows folder.
 - A `####` heading under a requirement is a scenario only with a WHEN or GIVEN step and a
   THEN step. Without them it is now an error that says what is missing.
